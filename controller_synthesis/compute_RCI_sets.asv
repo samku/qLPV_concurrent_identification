@@ -1,0 +1,22 @@
+clc
+clear all
+
+filename = 'vertices.pkl';
+fid = py.open(filename, 'rb');
+py_pickle = py.importlib.import_module('pickle');
+data_py = py_pickle.load(fid);
+fid.close();
+data_struct = struct(data_py);
+
+shape_V = double(data_struct.V.shape);
+rows_V = shape_V(1);
+cols_V = shape_V(2);
+V_list = data_struct.V.flatten().tolist();
+VV = reshape(double(V_list), [cols_V, rows_V])';
+R
+
+shape_z = double(data_struct.z.shape);
+rows_z = shape_z(1);
+cols_z = shape_z(2);
+z_list = data_struct.z.flatten().tolist();
+zz = reshape(double(z_list), [cols_z, rows_z])';
